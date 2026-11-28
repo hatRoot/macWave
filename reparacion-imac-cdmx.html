@@ -99,7 +99,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=27.8.8">
+    <link rel="stylesheet" href="style.css?v=27.8.9">
 
     <script>
         function toggleMobileMenu(e) {
@@ -951,8 +951,46 @@
             }
         }
 
+        .sticky-mobile-cta {
+            display: none;
+        }
+
         @media (max-width: 768px) {
-            .pain-hero { padding: 64px 18px 54px; }
+            .floating-wa-btn { display: none !important; }
+            body { padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom))); }
+            .sticky-mobile-cta {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+                display: flex;
+                gap: 10px;
+                z-index: 9999;
+                border-top: 1px solid rgba(46, 204, 113, 0.35);
+            }
+            .sticky-mobile-cta a {
+                flex: 1;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                min-height: 46px;
+                text-align: center;
+                padding: 12px 10px;
+                border-radius: 980px;
+                font-size: 0.94rem;
+                font-weight: 700;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .sticky-mobile-cta .wa-btn { background: #25D366; color: #fff; }
+            .sticky-mobile-cta .call-btn { background: #009CDF; color: #fff; }
+            .pain-hero { padding: 48px 16px 44px; }
+            .pain-badge { font-size: 0.70rem; padding: 6px 12px; letter-spacing: 0.04em; }
             .warning-symptoms { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
             .symptom-tag { padding: 14px 16px; border-radius: 15px; gap: 12px; }
             .symptom-icon { width: 40px; height: 40px; border-radius: 11px; }
@@ -978,7 +1016,7 @@
             .cta-section { padding: 38px 20px; border-radius: 18px; }
             .cta-urgency-pill { padding: 12px 16px; margin-bottom: 22px; font-size: 0.85rem; }
             .cta-section .cta-desc { font-size: 1rem; margin-bottom: 26px; }
-            .cta-wa-button, .cta-phone-button { width: 100%; padding: 15px 22px; font-size: 1.02rem; white-space: nowrap; }
+            .cta-wa-button, .cta-phone-button, .hub-cta { width: 100%; padding: 13px 16px !important; font-size: 0.88rem !important; white-space: nowrap !important; min-height: 48px !important; justify-content: center; }
             .cta-note { margin-top: 22px; font-size: 0.92rem; }
         }
     </style>
@@ -1547,11 +1585,27 @@
   })();
   </script>
 
+  <!-- STICKY MOBILE CTA 50/50 -->
+  <div class="sticky-mobile-cta">
+    <a href="tel:5535757364" class="call-btn" onclick="gtag('event', 'phone_click', { 'event_category': 'contact', 'event_label': 'sticky_mobile_imac' });">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z"/>
+      </svg>
+      Llamar
+    </a>
+    <a href="https://wa.me/525535757364?text=Hola%2C%20necesito%20acelerar%20mi%20iMac%20o%20Mac%20con%20disco%20SSD%20y%20mantenimiento%20en%20CDMX." class="wa-btn" target="_blank" rel="noopener noreferrer" onclick="gtag('event','whatsapp_click',{'event_category':'contact','event_label':'sticky_mobile_imac'});">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+      </svg>
+      WhatsApp
+    </a>
+  </div>
+
   <!-- Service Worker for Caching (Progressive Web App) -->
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/sw.js?v=1.9.3').catch(function(registrationError) {
+      navigator.serviceWorker.register('/sw.js?v=1.9.4').catch(function(registrationError) {
         console.warn('SW registration failed:', registrationError);
       });
     });

@@ -128,7 +128,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=27.8.8">
+    <link rel="stylesheet" href="style.css?v=27.8.9">
 
     <script>
         function toggleMobileMenu(e) {
@@ -572,8 +572,29 @@
             border-color: rgba(255, 255, 255, 0.45);
         }
         @media (max-width: 600px) {
-            .cta-actions-row { flex-direction: column; }
-            .cta-actions-row .cta-wa-hub, .cta-actions-row .cta-tel-hub { width: 100%; justify-content: center; box-sizing: border-box; }
+            .pain-hero { padding: 50px 16px 40px !important; }
+            .pain-badge, .hub-badge { font-size: 0.68rem !important; padding: 6px 12px !important; letter-spacing: 0.04em !important; max-width: 100%; }
+            .pain-subtitle { margin-bottom: 28px !important; }
+            .warning-symptoms { gap: 8px !important; margin-top: 26px !important; }
+            .symptom-tag { padding: 7px 12px !important; font-size: 0.78rem !important; }
+            .hub-section, .trust-section { padding: 54px 16px !important; }
+            .cta-final-hub { padding: 48px 16px !important; margin-top: 0 !important; }
+            .cta-box { padding: 40px 18px !important; border-radius: 22px !important; }
+            .cta-actions-row { flex-direction: column; gap: 12px !important; }
+            .cta-actions-row .cta-wa-hub, .cta-actions-row .cta-tel-hub, .hub-cta {
+                width: 100% !important;
+                max-width: 340px !important;
+                padding: 13px 14px !important;
+                font-size: 0.85rem !important;
+                line-height: 1.2 !important;
+                min-height: 48px !important;
+                white-space: nowrap !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px !important;
+                box-sizing: border-box !important;
+            }
         }
         @media (max-width: 900px) {
 
@@ -1059,7 +1080,7 @@
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/sw.js?v=1.9.3').catch(function(registrationError) {
+      navigator.serviceWorker.register('/sw.js?v=1.9.4').catch(function(registrationError) {
         console.warn('SW registration failed:', registrationError);
       });
     });

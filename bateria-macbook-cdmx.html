@@ -171,7 +171,7 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
- <link rel="stylesheet" href="style.css?v=27.8.8">
+ <link rel="stylesheet" href="style.css?v=27.8.9">
 
  <script>
  function toggleMobileMenu(e) {
@@ -459,15 +459,32 @@
  }
  
  /* Sticky Mobile CTA */
+ .sticky-mobile-cta {
+ display: none;
+ }
  @media (max-width: 768px) {
+ .pain-section {
+ padding: 44px 16px 40px;
+ }
+ .cta-wa-button,
+ .cta-phone-button {
+ font-size: 0.90rem !important;
+ padding: 13px 18px !important;
+ white-space: nowrap !important;
+ min-height: 48px !important;
+ display: inline-flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ }
  .sticky-mobile-cta {
  position: fixed;
  bottom: 0;
  left: 0;
  right: 0;
  background: rgba(0,0,0,0.95);
- backdrop-filter: blur(10px);
- padding: 12px 15px;
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ padding: 10px 14px max(12px, env(safe-area-inset-bottom));
  display: flex;
  gap: 10px;
  z-index: 9999;
@@ -475,12 +492,18 @@
  }
  .sticky-mobile-cta a {
  flex: 1;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ min-height: 46px;
  text-align: center;
- padding: 14px 10px;
- border-radius: 10px;
- font-size: 0.9rem;
+ padding: 12px 10px;
+ border-radius: 980px;
+ font-size: 0.94rem;
  font-weight: 700;
  text-decoration: none;
+ white-space: nowrap;
  }
  .sticky-mobile-cta .wa-btn {
  background: #25D366;
@@ -491,7 +514,7 @@
  color: #fff;
  }
  body {
- padding-bottom: 80px;
+ padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom)));
  }
  }
  
@@ -1005,7 +1028,7 @@ WhatsApp
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/sw.js?v=1.9.3').catch(function(registrationError) {
+      navigator.serviceWorker.register('/sw.js?v=1.9.4').catch(function(registrationError) {
         console.warn('SW registration failed:', registrationError);
       });
     });

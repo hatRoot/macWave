@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://macwave.com.mx/casos-reales">
   <link rel="icon" type="image/png" href="https://macwave.com.mx/images/favicon1.png">
   <meta name="theme-color" content="#000000">
-  <link rel="stylesheet" href="style.css?v=27.9.0">
+  <link rel="stylesheet" href="style.css?v=27.9.1">
 
   <script>
     function toggleMobileMenu(e) {
@@ -1037,14 +1037,17 @@
         }
       ];
 
-      function renderCardHtml(c) {
+      function renderCardHtml(c, idx) {
+        var isTop = (typeof idx === 'number' && idx < 3);
+        var loadMode = isTop ? 'eager' : 'lazy';
+        var decMode = isTop ? 'sync' : 'async';
         return '<article class="cr-card" data-category="' + c.category + '">' +
           '<div class="cr-card-top">' +
             '<span class="cr-tag cr-tag-' + c.category + '">' + c.tagText + '</span>' +
             '<span class="cr-case-id">' + c.ods + '</span>' +
           '</div>' +
           '<div class="cr-card-media">' +
-            '<img src="' + c.image + '" alt="' + c.alt + '" loading="lazy" decoding="async">' +
+            '<img src="' + c.image + '" alt="' + c.alt + '" loading="' + loadMode + '" decoding="' + decMode + '">' +
             '<span class="cr-media-badge">' + c.mediaBadge + '</span>' +
           '</div>' +
           '<h2 class="cr-card-title">' + c.title + '</h2>' +
@@ -1181,7 +1184,7 @@
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/sw.js?v=1.9.5').catch(function(registrationError) {
+      navigator.serviceWorker.register('/sw.js?v=1.9.6').catch(function(registrationError) {
         console.warn('SW registration failed:', registrationError);
       });
     });

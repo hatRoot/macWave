@@ -498,6 +498,7 @@ h3 {
 
 /* Botones CTA */
 .cta-button {
+    display: inline-block;
     padding: 8px 20px;
     border-radius: var(--border-radius-lg);
     font-weight: var(--font-weight-semibold);
@@ -5539,9 +5540,24 @@ html, body {
 }
 
 /* ============================================================
-   ESTILOS PREMIUM DE CABECERA SCROLLED EN ESCRITORIO (> 768px)
+   ESTILOS PREMIUM DE CABECERA SCROLLED & OPTIMIZACIÓN DESKTOP (> 768px)
+   Aislamiento estricto: estas reglas NO afectan vista móvil (<= 768px)
    ============================================================ */
 @media (min-width: 769px) {
+    .cloned-header {
+        padding: 10px 0;
+    }
+
+    .hero-section-authority {
+        padding: 92px 0;
+    }
+
+    .trust-title {
+        max-width: 960px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .cloned-header.header-scrolled {
         top: 15px !important;
         padding: 10px 0 !important;
@@ -5583,6 +5599,42 @@ html, body {
     .cloned-header.header-scrolled .cloned-logo-link svg {
         width: 48px !important;
         height: 26px !important;
+    }
+}
+
+@media (min-width: 901px) {
+    .standards-section {
+        padding: 72px 0;
+    }
+
+    .standards-images {
+        background: #ffffff;
+        border: 1px solid #e5e5ea;
+        border-radius: 24px;
+        padding: 36px 28px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+        gap: 36px;
+    }
+
+    .img-large {
+        width: 175px;
+        max-height: 175px;
+        border-radius: 36px;
+    }
+
+    .img-small {
+        width: 165px;
+        max-height: 165px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1260px;
+    }
+
+    .cloned-slider-section {
+        padding: 28px 0 24px;
     }
 }
 

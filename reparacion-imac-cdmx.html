@@ -613,10 +613,10 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 16px;
+            padding: 9px 22px;
             border-radius: 100px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.94rem;
+            font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 28px;
@@ -648,37 +648,37 @@
         }
 
         .hub-title {
-            font-size: clamp(2rem, 5.5vw, 3.8rem);
+            font-size: clamp(2.15rem, 5.5vw, 4rem);
             font-weight: 900;
             line-height: 1.1;
             letter-spacing: -0.03em;
             color: #ffffff;
-            max-width: 800px;
+            max-width: 880px;
             margin: 0 auto 24px;
         }
 
         .hub-subtitle {
-            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-size: clamp(1.08rem, 2.6vw, 1.35rem);
             color: var(--text-muted);
-            max-width: 620px;
+            max-width: 720px;
             margin: 0 auto 50px;
-            line-height: 1.6;
+            line-height: 1.62;
         }
 
         /* Feature Cards */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 900px;
+            gap: 24px;
+            max-width: 1020px;
             margin: 0 auto 60px;
         }
 
         .feature-card {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(0, 156, 223, 0.22);
-            border-radius: 20px;
-            padding: 35px 25px;
+            border-radius: 22px;
+            padding: 40px 28px;
             text-align: center;
             transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
         }
@@ -690,23 +690,23 @@
         }
 
         .feature-icon {
-            font-size: 2.2rem;
-            margin-bottom: 18px;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
             display: block;
             color: #009CDF;
         }
 
         .feature-card h3 {
-            font-size: 1.15rem;
+            font-size: 1.28rem;
             font-weight: 700;
             color: #fff;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
-            font-size: 0.94rem;
+            font-size: 1.02rem;
             color: #b0b5bf;
-            line-height: 1.6;
+            line-height: 1.62;
         }
 
         /* Hub CTA Buttons */
@@ -968,6 +968,10 @@
             .compare-list li { gap: 11px; }
             .compare-mark { width: 24px; height: 24px; margin-top: 1px; }
             .hub-section { padding: 64px 18px; }
+            .hub-badge { font-size: 0.86rem; padding: 8px 18px; }
+            .feature-card { padding: 30px 20px; }
+            .feature-card h3 { font-size: 1.2rem; }
+            .feature-card p { font-size: 0.98rem; }
             .cta-final-hub { padding: 48px 16px; }
             .cta-section { padding: 38px 20px; border-radius: 18px; }
             .cta-urgency-pill { padding: 12px 16px; margin-bottom: 22px; font-size: 0.85rem; }
@@ -1243,28 +1247,28 @@
 
         <!-- SEC: HUB -->
         <section class="hub-section blue-theme">
-            <div class="hub-badge badge-blue">Cuidado Especializado iMac</div>
+            <div class="hub-badge badge-blue">Servicio Especializado iMac</div>
             <h2 class="hub-title">Tu iMac Renovada <span>como el Primer Día</span></h2>
             <p class="hub-subtitle">Abrir una iMac sin dañar su pantalla requiere herramienta dedicada y sellado original Apple para que quede firme, silenciosa y lista para acompañarte muchos años más.</p>
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <span class="feature-icon"><svg width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10H8v4.5a.5.5 0 0 1-1 0V10h-.5A3.5 3.5 0 0 1 3 6.5v-3a.5.5 0 0 1 .5-.5h1V.5a.5.5 0 0 1 .5-.5z"/></svg></span>
+                    <span class="feature-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10H8v4.5a.5.5 0 0 1-1 0V10h-.5A3.5 3.5 0 0 1 3 6.5v-3a.5.5 0 0 1 .5-.5h1V.5a.5.5 0 0 1 .5-.5z"/></svg></span>
                     <h3>Encendido Estable y Seguro</h3>
                     <p>Si tu iMac se apaga sola o ya no prende tras variaciones de luz, reparamos y protegemos su energía interna para que vuelvas a trabajar tranquilo.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon"><svg width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 6.293V.5A.5.5 0 0 1 8 0zm-2.5 12a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5zm-2 2a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.5-.5z"/></svg></span>
+                    <span class="feature-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 6.293V.5A.5.5 0 0 1 8 0zm-2.5 12a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5zm-2 2a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.5-.5z"/></svg></span>
                     <h3>Fluidez Moderna con SSD</h3>
                     <p>Reemplazamos el disco tradicional que frena tu equipo por almacenamiento sólido SSD para que encienda suave y tus programas respondan al instante.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon"><svg width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/></svg></span>
+                    <span class="feature-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/></svg></span>
                     <h3>Sellado Impecable de Fábrica</h3>
                     <p>Limpiamos el polvo interno acumulado, optimizamos macOS y cerramos la pantalla con adhesivos originales para un acabado perfecto y duradero.</p>
                 </div>
             </div>
-            <a href="https://wa.me/525535757364?text=Hola%2C%20mi%20iMac%20est%C3%A1%20muy%20lenta%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20acelerarla%20en%20CDMX." target="_blank" rel="noopener noreferrer" class="hub-cta cta-blue" style="font-size: 1.08rem; padding: 14px 32px;">Cotizar Solución con Garantía →</a>
+            <a href="https://wa.me/525535757364?text=Hola%2C%20mi%20iMac%20est%C3%A1%20muy%20lenta%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20acelerarla%20en%20CDMX." target="_blank" rel="noopener noreferrer" class="hub-cta cta-blue" style="font-size: 1.12rem; padding: 16px 36px;">Cotizar Solución con Garantía →</a>
         </section>
 
         <!-- FINAL CTA HUB -->

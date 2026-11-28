@@ -400,18 +400,37 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
+            transition: border-color 0.7s ease, box-shadow 0.85s cubic-bezier(0.16, 1, 0.3, 1), background 0.7s ease;
         }
 
         .compare-card--renew {
-            background: linear-gradient(155deg, rgba(46, 204, 113, 0.12) 0%, rgba(10, 22, 18, 0.94) 100%);
-            border: 1.5px solid rgba(46, 204, 113, 0.62);
+            background: linear-gradient(155deg, rgba(46, 204, 113, 0.08) 0%, rgba(10, 22, 18, 0.94) 100%);
+            border: 1.5px solid rgba(46, 204, 113, 0.25);
             box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+        }
+
+        .m1-compare-grid.is-visible .compare-card--renew {
+            background: linear-gradient(155deg, rgba(46, 204, 113, 0.17) 0%, rgba(10, 26, 20, 0.96) 100%);
+            border-color: #2ecc71;
+            box-shadow: 0 0 36px rgba(46, 204, 113, 0.36), 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(46, 204, 113, 0.11);
+            animation: renewGlowPulse 1.15s ease-out 1;
+        }
+
+        @keyframes renewGlowPulse {
+            0% { box-shadow: 0 0 0 rgba(46, 204, 113, 0), 0 20px 44px rgba(0, 0, 0, 0.45); }
+            45% { box-shadow: 0 0 46px rgba(46, 204, 113, 0.55), 0 20px 52px rgba(0, 0, 0, 0.58), inset 0 0 30px rgba(46, 204, 113, 0.16); }
+            100% { box-shadow: 0 0 36px rgba(46, 204, 113, 0.36), 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(46, 204, 113, 0.11); }
         }
 
         .compare-card--m1 {
             background: linear-gradient(155deg, rgba(255, 255, 255, 0.04) 0%, rgba(16, 18, 24, 0.94) 100%);
-            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.13);
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+        }
+
+        .m1-compare-grid.is-visible .compare-card--m1 {
+            border-color: rgba(239, 68, 68, 0.48);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.14), 0 16px 36px rgba(0, 0, 0, 0.42);
         }
 
         .compare-pill {
@@ -423,18 +442,32 @@
             text-transform: uppercase;
             padding: 5px 12px;
             border-radius: 999px;
+            transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease;
         }
 
         .compare-card--renew .compare-pill {
-            background: rgba(46, 204, 113, 0.18);
-            border: 1px solid rgba(46, 204, 113, 0.5);
+            background: rgba(46, 204, 113, 0.14);
+            border: 1px solid rgba(46, 204, 113, 0.35);
             color: #4ade80;
+        }
+
+        .m1-compare-grid.is-visible .compare-card--renew .compare-pill {
+            background: rgba(46, 204, 113, 0.24);
+            border-color: #2ecc71;
+            color: #86efac;
+            box-shadow: 0 0 14px rgba(46, 204, 113, 0.28);
         }
 
         .compare-card--m1 .compare-pill {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: #cbd5e1;
+        }
+
+        .m1-compare-grid.is-visible .compare-card--m1 .compare-pill {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
         }
 
         .compare-card h4 {
@@ -455,6 +488,9 @@
         }
 
         .compare-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
             font-size: 0.94rem;
             line-height: 1.55;
             color: #b8c2cc;
@@ -467,6 +503,47 @@
             color: #ffffff;
             font-weight: 700;
             margin-bottom: 3px;
+        }
+
+        .compare-mark {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #64748b;
+            transform: scale(0.84);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        .m1-compare-grid.is-visible .compare-mark--ok {
+            background: rgba(46, 204, 113, 0.22);
+            border-color: #2ecc71;
+            color: #4ade80;
+            box-shadow: 0 0 14px rgba(46, 204, 113, 0.45);
+            transform: scale(1);
+        }
+
+        .m1-compare-grid.is-visible .compare-mark--no {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #f87171;
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+            transform: scale(1);
+        }
+
+        .m1-compare-grid.is-visible .compare-list li:nth-child(1) .compare-mark { transition-delay: 0.10s; }
+        .m1-compare-grid.is-visible .compare-list li:nth-child(2) .compare-mark { transition-delay: 0.24s; }
+        .m1-compare-grid.is-visible .compare-list li:nth-child(3) .compare-mark { transition-delay: 0.38s; }
+        .m1-compare-grid.is-visible .compare-list li:nth-child(4) .compare-mark { transition-delay: 0.52s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .compare-card, .compare-pill, .compare-mark { transition: none !important; animation: none !important; }
         }
 
         /* ── HUB SECTIONS ── */
@@ -885,6 +962,8 @@
             .advantage-card { padding: 18px 16px; }
             .m1-compare-grid { grid-template-columns: 1fr; gap: 16px; }
             .compare-card { padding: 22px 18px; border-radius: 18px; }
+            .compare-list li { gap: 11px; }
+            .compare-mark { width: 24px; height: 24px; margin-top: 1px; }
             .hub-section { padding: 64px 18px; }
             .cta-final-hub { padding: 48px 16px; }
             .cta-section { padding: 38px 20px; border-radius: 18px; }
@@ -1068,26 +1147,38 @@
             <h2 class="showcase-subheading">Tu Mac renovada <span>vs. comprar una Mac M1 nueva</span></h2>
             <p class="showcase-subdesc">Compara con claridad qué opción te resuelve el trabajo diario sin gastar de más.</p>
 
-            <div class="m1-compare-grid">
+            <div class="m1-compare-grid" id="m1CompareGrid">
                 <div class="compare-card compare-card--renew">
                     <span class="compare-pill">Opción inteligente para uso diario</span>
                     <h4>Tu iMac o MacBook Pro renovada</h4>
                     <ul class="compare-list">
                         <li>
-                            <strong>Inversión ligera y cuidada</strong>
-                            Pagas una fracción mínima frente a estrenar equipo completo y alargas la vida de una máquina muy noble.
+                            <span class="compare-mark compare-mark--ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+                            <div>
+                                <strong>Inversión ligera y cuidada</strong>
+                                Pagas una fracción mínima frente a estrenar equipo completo y alargas la vida de una máquina muy noble.
+                            </div>
                         </li>
                         <li>
-                            <strong>macOS Sonoma o Sequoia fluido</strong>
-                            Sistema actual listo para trabajar, estudiar, diseñar sin trabas, navegar y usar tus aplicaciones favoritas.
+                            <span class="compare-mark compare-mark--ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+                            <div>
+                                <strong>macOS Sonoma o Sequoia fluido</strong>
+                                Sistema actual listo para trabajar, estudiar, diseñar sin trabas, navegar y usar tus aplicaciones favoritas.
+                            </div>
                         </li>
                         <li>
-                            <strong>Cero adaptadores ni mudanzas largas</strong>
-                            Sigues conectando tus memorias USB, cables, impresoras y discos tal como siempre, sin perder tu información.
+                            <span class="compare-mark compare-mark--ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+                            <div>
+                                <strong>Cero adaptadores ni mudanzas largas</strong>
+                                Sigues conectando tus memorias USB, cables, impresoras y discos tal como siempre, sin perder tu información.
+                            </div>
                         </li>
                         <li>
-                            <strong>Mantenimiento y garantía real</strong>
-                            Conservas refacciones intercambiables en el futuro y cuentas con respaldo certificado Apple en CDMX.
+                            <span class="compare-mark compare-mark--ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+                            <div>
+                                <strong>Mantenimiento y garantía real</strong>
+                                Conservas refacciones intercambiables en el futuro y cuentas con respaldo certificado Apple en CDMX.
+                            </div>
                         </li>
                     </ul>
                 </div>
@@ -1097,20 +1188,32 @@
                     <h4>Comprar una Mac M1 nueva</h4>
                     <ul class="compare-list">
                         <li>
-                            <strong>Desembolso elevado desde cero</strong>
-                            Exige comprar una computadora nueva completa aun cuando tu pantalla y carcasa actual están en perfecto estado.
+                            <span class="compare-mark compare-mark--no" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></span>
+                            <div>
+                                <strong>Desembolso elevado desde cero</strong>
+                                Exige comprar una computadora nueva completa aun cuando tu pantalla y carcasa actual están en perfecto estado.
+                            </div>
                         </li>
                         <li>
-                            <strong>Potencia extra que casi no usas</strong>
-                            Está pensada para edición de cine o tareas pesadas extremas; en oficina y uso cotidiano la diferencia apenas se nota.
+                            <span class="compare-mark compare-mark--no" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></span>
+                            <div>
+                                <strong>Potencia extra que casi no usas</strong>
+                                Está pensada para edición de cine o tareas pesadas extremas; en oficina y uso cotidiano la diferencia apenas se nota.
+                            </div>
                         </li>
                         <li>
-                            <strong>Requiere migrar todo y comprar hubs</strong>
-                            Debes configurar cuentas de nuevo y gastar aparte en adaptadores para conectar accesorios tradicionales.
+                            <span class="compare-mark compare-mark--no" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></span>
+                            <div>
+                                <strong>Requiere migrar todo y comprar hubs</strong>
+                                Debes configurar cuentas de nuevo y gastar aparte en adaptadores para conectar accesorios tradicionales.
+                            </div>
                         </li>
                         <li>
-                            <strong>Sin ampliación interna posterior</strong>
-                            La memoria y el almacenamiento vienen soldados de fábrica, sin opción económica de crecer después.
+                            <span class="compare-mark compare-mark--no" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></span>
+                            <div>
+                                <strong>Sin ampliación interna posterior</strong>
+                                La memoria y el almacenamiento vienen soldados de fábrica, sin opción económica de crecer después.
+                            </div>
                         </li>
                     </ul>
                 </div>
@@ -1400,6 +1503,40 @@
     </a>
 
     <script src="script.js?v=26.5.7" defer></script>
+
+  <script>
+  (function() {
+    var grid = document.getElementById('m1CompareGrid');
+    if (!grid) return;
+    function reveal() {
+      grid.classList.add('is-visible');
+    }
+    function checkVisible() {
+      var r = grid.getBoundingClientRect();
+      if (r.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.88 && r.bottom >= 0) {
+        reveal();
+        return true;
+      }
+      return false;
+    }
+    if (checkVisible()) return;
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            reveal();
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.22 });
+      obs.observe(grid);
+    } else {
+      window.addEventListener('scroll', function onScroll() {
+        if (checkVisible()) window.removeEventListener('scroll', onScroll);
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <!-- Service Worker for Caching (Progressive Web App) -->
   <script>

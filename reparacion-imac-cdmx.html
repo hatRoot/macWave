@@ -292,12 +292,26 @@
         }
 
         .showcase-caption {
-            color: #9fb2c7;
-            font-size: 0.95rem;
+            max-width: 840px;
+            margin: 28px auto 56px;
+        }
+
+        .showcase-caption-title {
+            font-size: clamp(1.38rem, 3vw, 1.9rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            margin: 0 auto 10px;
+        }
+
+        .showcase-caption-sub {
+            color: #cbd5e1;
+            font-size: clamp(1.06rem, 2.2vw, 1.24rem);
             font-weight: 500;
-            max-width: 760px;
-            margin: 0 auto 56px;
             line-height: 1.55;
+            margin: 0 auto;
+            max-width: 740px;
         }
 
         .showcase-subheading {
@@ -864,7 +878,9 @@
             .symptom-label { font-size: 1.02rem; }
             .showcase-upgrade-section { padding: 54px 18px 60px; }
             .showcase-image-wrapper { border-radius: 16px; }
-            .showcase-caption { margin-bottom: 38px; font-size: 0.9rem; }
+            .showcase-caption { margin: 22px auto 38px; }
+            .showcase-caption-title { font-size: 1.32rem; }
+            .showcase-caption-sub { font-size: 1.02rem; }
             .advantages-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 44px; }
             .advantage-card { padding: 18px 16px; }
             .m1-compare-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -1002,9 +1018,10 @@
                     alt="iMac 2013 ejecutando macOS Sequoia y MacBook Pro 2012 ejecutando macOS Sonoma optimizadas en macWave CDMX"
                     width="1120" height="625" loading="eager" decoding="async">
             </div>
-            <p class="showcase-caption">
-                Tu iMac 2013 con <strong style="color:#fff;">macOS Sequoia</strong> y tu MacBook Pro 2012 con <strong style="color:#fff;">macOS Sonoma</strong> funcionando suaves, claras y al día sin cambiar de equipo.
-            </p>
+            <div class="showcase-caption">
+                <p class="showcase-caption-title">Actualizamos tu <span style="color:#38BDF8;">iMac 2013 a macOS Sequoia</span> y tu <span style="color:#4ade80;">MacBook Pro 2012 a macOS Sonoma</span>.</p>
+                <p class="showcase-caption-sub">Tu computadora sigue funcionando rápida, segura y compatible con las aplicaciones de hoy, sin gastar en comprar una nueva.</p>
+            </div>
 
             <h2 class="showcase-subheading">Ventajas de renovar tu Mac <span>en lugar de desecharla</span></h2>
             <p class="showcase-subdesc">Soluciones sencillas y duraderas para que sigas disfrutando la computadora en la que ya confías.</p>

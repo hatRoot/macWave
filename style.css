@@ -7861,19 +7861,6 @@ html, body {
     outline-offset: 3px;
 }
 
-.cr-shuffle-btn {
-    border-style: dashed;
-    border-color: rgba(0, 156, 223, 0.4);
-    color: #7dd3fc;
-    background: rgba(0, 156, 223, 0.08);
-}
-
-.cr-shuffle-btn:hover {
-    color: #ffffff;
-    border-color: #009CDF;
-    background: rgba(0, 156, 223, 0.2);
-}
-
 @keyframes crCardReveal {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }

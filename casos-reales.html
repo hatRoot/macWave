@@ -136,7 +136,6 @@
         <button class="cr-filter-btn" data-filter="logica">Tarjeta Lógica & Cortos</button>
         <button class="cr-filter-btn" data-filter="pantalla">Pantallas & Flexgate</button>
         <button class="cr-filter-btn" data-filter="upgrades">Upgrades & iMac Lenta</button>
-        <button class="cr-filter-btn cr-shuffle-btn" id="crShuffleBtn" type="button" title="Mostrar otra selección aleatoria de casos e imágenes">↻ Mezclar Casos</button>
       </div>
     </section>
 
@@ -1230,8 +1229,8 @@
       }
 
       // Recurrencia determinística a 3 días: Hoy (d), Mañana (d+1) y Pasado (d+2) jamás repiten foto ni historia
-      function simulateDayPlan(dayIdx, prevDayObj, prev2DayObj, byCat, customRng, allowRandomFeat) {
-        var rng = customRng || mulberry32((0x9E3779B9 ^ Math.imul(dayIdx + 17, 2246822519)) >>> 0);
+      function simulateDayPlan(dayIdx, prevDayObj, prev2DayObj, byCat) {
+        var rng = mulberry32((0x9E3779B9 ^ Math.imul(dayIdx + 17, 2246822519)) >>> 0);
         var recentStorySet = {};
         var recentImgSet = {};
         [prevDayObj, prev2DayObj].forEach(function(prev) {
@@ -1243,15 +1242,6 @@
         });
 
         var featCat = CAT_ORDER[dayIdx % CAT_ORDER.length];
-        if (allowRandomFeat) {
-          var threeEligible = CAT_ORDER.filter(function(cat) {
-            var freeStories = byCat[cat].filter(function(s) { return !recentStorySet[s.ods]; });
-            return freeStories.length >= 3;
-          });
-          if (threeEligible.length > 0) {
-            featCat = shuffleWithRng(threeEligible, rng)[0];
-          }
-        }
 
         var buckets = { liquidos: [], logica: [], pantalla: [], upgrades: [] };
         CAT_ORDER.forEach(function(cat) {
@@ -1268,12 +1258,12 @@
         return interleaveBuckets(buckets, rng);
       }
 
-      function buildDailyNonRepeatingSelection(dayOffset, mixNonce, filterCat) {
+      function buildDailyNonRepeatingSelection(dayOffset, filterCat) {
         var byCat = getCasesByCategory();
         var absDay = getAbsoluteDayIndex(dayOffset);
 
         if (filterCat && filterCat !== 'all' && byCat[filterCat]) {
-          var filterSeed = ((0x517CC1B7 ^ Math.imul(absDay + 1, 1597334677)) + Math.imul(mixNonce || 0, 2654435761)) >>> 0;
+          var filterSeed = (0x517CC1B7 ^ Math.imul(absDay + 1, 1597334677)) >>> 0;
           var fRng = mulberry32(filterSeed);
           var catStories = shuffleWithRng(byCat[filterCat], fRng);
           return assignImagesForDay(catStories, {}, fRng);
@@ -1283,11 +1273,7 @@
         var prev1 = null;
         var current = null;
         for (var s = 0; s <= absDay; s++) {
-          var isFinalDay = (s === absDay);
-          var customRng = (isFinalDay && mixNonce > 0)
-            ? mulberry32(((0xA5A5A5A5 ^ Math.imul(absDay + 1, 2246822519)) + Math.imul(mixNonce, 1597334677)) >>> 0)
-            : null;
-          current = simulateDayPlan(s, prev1, prev2, byCat, customRng, isFinalDay && mixNonce > 0);
+          current = simulateDayPlan(s, prev1, prev2, byCat);
           prev2 = prev1;
           prev1 = current;
         }
@@ -1347,24 +1333,16 @@
       }
 
       var currentDayOffset = 0;
-      var currentMixNonce = 0;
       var currentFilter = 'all';
 
       function renderGrid() {
         var grid = document.querySelector('.cr-cases-grid');
         if (!grid) return;
-        var list = buildDailyNonRepeatingSelection(currentDayOffset, currentMixNonce, currentFilter);
+        var list = buildDailyNonRepeatingSelection(currentDayOffset, currentFilter);
         grid.innerHTML = list.map(renderCardHtml).join('');
       }
 
       document.addEventListener('click', function(e) {
-        var shuffleBtn = e.target.closest('#crShuffleBtn');
-        if (shuffleBtn) {
-          e.preventDefault();
-          currentMixNonce++;
-          renderGrid();
-          return;
-        }
         var btn = e.target.closest('.cr-filter-btn[data-filter]');
         if (!btn) return;
         e.preventDefault();
@@ -1378,17 +1356,12 @@
         renderGrid();
         window.rotateMacWaveCases = function(customDayOffset) {
           currentDayOffset = typeof customDayOffset === 'number' ? customDayOffset : 0;
-          currentMixNonce = 0;
           renderGrid();
           var cards = document.querySelectorAll('.cr-card');
           var summary = Array.prototype.map.call(cards, function(el) {
             return el.getAttribute('data-category') + ':' + (el.querySelector('.cr-case-id') || {}).textContent + ':' + (el.querySelector('img') || {}).getAttribute('src');
           });
           return summary;
-        };
-        window.shuffleMacWaveCases = function() {
-          currentMixNonce++;
-          renderGrid();
         };
       }
 

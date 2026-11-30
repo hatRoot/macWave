@@ -7817,9 +7817,9 @@ html, body {
 .cr-filters-wrap {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    max-width: 1100px;
+    max-width: 1260px;
     margin: 0 auto;
 }
 
@@ -7827,9 +7827,9 @@ html, body {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: #a1a1a6;
-    padding: 10px 22px;
+    padding: 9px 17px;
     border-radius: 980px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -7859,6 +7859,28 @@ html, body {
 .cr-filter-btn:focus-visible {
     outline: 2px solid #009CDF;
     outline-offset: 3px;
+}
+
+.cr-shuffle-btn {
+    border-style: dashed;
+    border-color: rgba(0, 156, 223, 0.4);
+    color: #7dd3fc;
+    background: rgba(0, 156, 223, 0.08);
+}
+
+.cr-shuffle-btn:hover {
+    color: #ffffff;
+    border-color: #009CDF;
+    background: rgba(0, 156, 223, 0.2);
+}
+
+@keyframes crCardReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cr-card--reveal {
+    animation: crCardReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Grid de Casos Reales */
@@ -7919,23 +7941,24 @@ html, body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
+    flex-wrap: nowrap;
 }
 
 .cr-tag {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 0.72rem;
+    gap: 6px;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 5px 12px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
     border-radius: 980px;
     background: rgba(255, 255, 255, 0.06);
     color: #e5e7eb;
     border: 1px solid rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
 }
 
 .cr-tag::before {

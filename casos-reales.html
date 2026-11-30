@@ -811,25 +811,33 @@
     <!-- Script interactivo de Rotación Aleatoria Diaria/Semanal, Intercambio de Fotos y Filtros (24 Casos Reales) -->
   <script>
     (function() {
+      // 28 fotografías reales exclusivas de laboratorio (7 por categoría; #MW-6388 usa caso_bateria_hinchada.webp)
       var IMAGE_POOLS = {
         liquidos: [
           { src: './images/caso_liquidos.webp', badge: 'Laboratorio macWave · Mesa Antiestática', alt: 'Diagnóstico y rescate de MacBook con derrame de líquidos en laboratorio macWave' },
-          { src: './images/mac_mojada_solucion.webp', badge: 'Laboratorio macWave · Tina Ultrasónica', alt: 'Limpieza química ultrasónica de tarjeta lógica MacBook con humedad' },
+          { src: './images/mac_mojada_solucion.webp', badge: 'Laboratorio macWave · Limpieza Ultrasónica', alt: 'Limpieza química ultrasónica de tarjeta lógica MacBook con humedad' },
           { src: './images/caso_teclado_liquido.webp', badge: 'Laboratorio macWave · Desoxidación Molecular', alt: 'Inspección de teclado, trackpad y placa MacBook abierta por derrame' },
-          { src: './images/macbook-air-mojada-cafe-cdmx.webp', badge: 'Laboratorio macWave · Rescate Urgente', alt: 'MacBook Air atendida de emergencia tras accidente con líquidos en CDMX' }
+          { src: './images/macbook-air-mojada-cafe-cdmx.webp', badge: 'Laboratorio macWave · Rescate Urgente', alt: 'MacBook Air atendida de emergencia tras accidente con líquidos en CDMX' },
+          { src: './images/caso_ultrasonido_placa.webp', badge: 'Laboratorio macWave · Tina Ultrasónica 40 kHz', alt: 'Tarjeta lógica MacBook en baño ultrasónico para eliminación de sulfatación' },
+          { src: './images/caso_corrosion_micro.webp', badge: 'Laboratorio macWave · Microscopía de Corrosión', alt: 'Inspección macro de corrosión por derrame junto a puerto USB-C MacBook' },
+          { src: './images/caso_secado_teclado.webp', badge: 'Laboratorio macWave · Desoxidación Top-Case', alt: 'Descontaminación y secado de teclado MacBook en estación ESD macWave' }
         ],
         logica: [
           { src: './images/caso_corto.webp', badge: 'Laboratorio macWave · Diagnóstico de Placa', alt: 'Detección de corto en tarjeta lógica MacBook con osciloscopio' },
           { src: './images/caso_magsafe_corto.webp', badge: 'Laboratorio macWave · Microscopía USB-C / MagSafe', alt: 'Medición microscópica en controlador de carga MacBook Pro M1/M2' },
           { src: './images/caso_camara_termica.webp', badge: 'Laboratorio macWave · Cámara Térmica FLIR', alt: 'Localización infrarroja de capacitor en corto sobre tarjeta lógica Apple' },
           { src: './images/mac_board_repair.webp', badge: 'Laboratorio macWave · Banco de Microelectrónica', alt: 'Micro-soldadura de tarjeta lógica MacBook Pro en estación de aire caliente' },
-          { src: './images/milagro_macbook_logic.webp', badge: 'Laboratorio macWave · Reconstrucción de Pistas', alt: 'Restauración a nivel componente de circuito de alimentación MacBook' }
+          { src: './images/milagro_macbook_logic.webp', badge: 'Laboratorio macWave · Reconstrucción de Pistas', alt: 'Restauración a nivel componente de circuito de alimentación MacBook' },
+          { src: './images/caso_reballing_bga.webp', badge: 'Laboratorio macWave · Micro-Soldadura BGA', alt: 'Reballing con estación de aire caliente sobre controlador USB-C MacBook' }
         ],
         pantalla: [
           { src: './images/caso_flexgate.webp', badge: 'Laboratorio macWave · Micro-Soldadura Flexgate', alt: 'Reparación quirúrgica de cable flex de pantalla Retina MacBook Pro' },
           { src: './images/caso_flex_cobre.webp', badge: 'Laboratorio macWave · Blindaje Anti-Tensión', alt: 'Inspección de arnés flexible y cintilla de cobre cerca de bisagra MacBook' },
           { src: './images/reparacionmac1.webp', badge: 'Laboratorio macWave · Diagnóstico Display Retina', alt: 'Desensamble controlado para rescate de video en MacBook Pro Retina' },
-          { src: './images/mac-repair-logic.webp', badge: 'Laboratorio macWave · Línea de Backlight', alt: 'Revisión de señal e iluminación de pantalla MacBook en banco técnico' }
+          { src: './images/mac-repair-logic.webp', badge: 'Laboratorio macWave · Línea de Backlight', alt: 'Revisión de señal e iluminación de pantalla MacBook en banco técnico' },
+          { src: './images/caso_tcon_pantalla.webp', badge: 'Laboratorio macWave · Medición T-Con Retina', alt: 'Pruebas de continuidad con puntas doradas sobre placa T-Con Retina de MacBook Pro' },
+          { src: './images/caso_bisagra_retina.webp', badge: 'Laboratorio macWave · Ajuste de Bisagra Torx', alt: 'Calibración milimétrica de bisagra y ensamble interno de MacBook Pro' },
+          { src: './images/caso_calibracion_color.webp', badge: 'Laboratorio macWave · Control de Calidad Retina', alt: 'MacBook Pro en banco técnico tras calibración de iluminación y display Retina' }
         ],
         upgrades: [
           { src: './images/caso_imac.webp', badge: 'Laboratorio macWave · Servicio Especializado iMac', alt: 'Actualización interna SSD NVMe y mantenimiento térmico de iMac' },
@@ -837,12 +845,13 @@
           { src: './images/caso_pasta_termica.webp', badge: 'Laboratorio macWave · Pasta Térmica de Plata', alt: 'Mantenimiento de turbinas, disipadores de cobre y pasta térmica MacBook Pro' },
           { src: './images/caso_entrega_imac.webp', badge: 'Laboratorio macWave · Sellado Original iMac', alt: 'iMac 5K renovada y lista con sellos adhesivos de fábrica macWave' },
           { src: './images/imac_repair_solution.webp', badge: 'Laboratorio macWave · Sellado Hermético 5K', alt: 'Calibración interna y cierre limpio de iMac 27 pulgadas en laboratorio' },
-          { src: './images/opencore_revival.webp', badge: 'Laboratorio macWave · macOS Actualizado', alt: 'Renovación completa de rendimiento y macOS estable en MacBook' }
+          { src: './images/opencore_revival.webp', badge: 'Laboratorio macWave · macOS Actualizado', alt: 'Renovación completa de rendimiento y macOS estable en MacBook' },
+          { src: './images/imac-sequoia-macbook-sonoma-cdmx.webp', badge: 'Laboratorio macWave · macOS Sequoia & Sonoma', alt: 'iMac y MacBook Pro actualizados con SSD NVMe y macOS vigente en CDMX' }
         ]
       };
 
       var MASTER_CASES = [
-        // ── LÍQUIDOS (6) ──
+        // ── LÍQUIDOS (7) ──
         {
           category: 'liquidos', tagText: 'Daño por Líquidos', ods: 'ODS #MW-4821',
           title: 'MacBook Pro 16" M1 con café derramado: en la tienda oficial exigían $24,800 por cambio de placa',
@@ -897,8 +906,17 @@
           win: 'Trackpad Force Touch y encendido al 100%, evitando un presupuesto oficial de $19,500 MXN.',
           reviewQuote: 'Atención inmediata a domicilio en Polanco y orden foliada con seguimiento claro. Total confianza.'
         },
+        {
+          category: 'liquidos', tagText: 'Daño por Líquidos', ods: 'ODS #MW-6612',
+          title: 'MacBook Pro 14" M3 con lluvia filtrada en mochila: limpieza ultrasónica integral sin perder Touch ID',
+          client: 'Cliente: Ing. Valeria Z. · Consultora Ambiental (Coyoacán, CDMX)',
+          problem: 'Durante una tormenta en CDMX se filtró agua pluvial en su funda. Horas después comenzó a reiniciar y presentó humedad detrás del Touch ID y puertos derechos.',
+          tech: 'Protocolo exprés para <a href="/mac-mojada-cdmx" class="cr-inline-link">reparación de Mac mojada en CDMX</a>: baño ultrasónico de 40 kHz en tarjeta lógica, secado controlado del módulo Touch ID y sellado anti-corrosión.',
+          win: 'Equipo rescatado en 24 horas conservando huella biométrica de fábrica, SSD íntegro y ahorro del 74% frente a tienda oficial.',
+          reviewQuote: 'Me mostraron la sulfatación microscópica antes de limpiarla y la dejaron perfecta al día siguiente sin perder un solo archivo ni el Touch ID.'
+        },
 
-        // ── TARJETA LÓGICA & CORTOS (6) ──
+        // ── TARJETA LÓGICA & CORTOS (7) ──
         {
           category: 'logica', tagText: 'Tarjeta Lógica & Cortos', ods: 'ODS #MW-5012',
           title: 'MacBook Air M1 que no prendía de la nada: corto en encendido resuelto con cámara térmica',
@@ -954,8 +972,17 @@
           win: 'Chasis plano como de fábrica, trackpad calibrado y 2 años de garantía por escrito en batería Original Plus.',
           reviewQuote: 'Tenía miedo de que explotara la pila; vinieron a mi consultorio y en el día quedó como nueva.'
         },
+        {
+          category: 'logica', tagText: 'Tarjeta Lógica & Cortos', ods: 'ODS #MW-6645',
+          title: 'MacBook Pro 16" M2 Pro bloqueada tras corte de luz: corto en línea PPBUS_AON reparado en placa',
+          client: 'Cliente: Estudio Arquitectónico Niza (Zona Rosa, CDMX)',
+          problem: 'Después de una descarga eléctrica en la oficina mientras renderizaba en Blender, el cargador dejó de entregar 20V y el equipo quedó completamente apagado.',
+          tech: 'Localización térmica y medición con osciloscopio sobre riel principal PPBUS_AON; reemplazo microquirúrgico de MOSFET en corto e inductores dañados sin afectar el SoC M2 Pro.',
+          win: 'Estación de arquitectura operativa en menos de 24 horas con 100% de modelos BIM intactos y garantía por escrito.',
+          reviewQuote: 'Nos urgía sacar la entrega de un proyecto corporativo. Detectaron el corto real en horas y nos ahorraron más de $26,000 pesos.'
+        },
 
-        // ── PANTALLAS & FLEXGATE (6) ──
+        // ── PANTALLAS & FLEXGATE (7) ──
         {
           category: 'pantalla', tagText: 'Pantalla & Flexgate', ods: 'ODS #MW-5140',
           title: 'MacBook Pro 13" con efecto reflectores abajo: Flexgate resuelto sin cambiar el panel Retina',
@@ -1010,8 +1037,17 @@
           win: 'Estabilidad de imagen 100%, conservación total de bisel y ahorro mayor a $10,500 MXN.',
           reviewQuote: 'Excelente trato y seguimiento por WhatsApp. Rescataron la pantalla original sin cambiarla.'
         },
+        {
+          category: 'pantalla', tagText: 'Pantalla & Flexgate', ods: 'ODS #MW-6678',
+          title: 'MacBook Pro 14" con franja negra al mover tapa tras golpe en bisagra: señal eDP restaurada',
+          client: 'Cliente: Lic. Diego A. · Editor Audiovisual (Del Valle, CDMX)',
+          problem: 'Un cierre accidental sobre un cable dejó juego en la bisagra izquierda y cortes intermitentes en el panel Liquid Retina XDR al inclinar la pantalla.',
+          tech: 'Micro-diagnóstico de tarjeta T-Con e inspección de arnés eDP; reconstrucción de terminales fatigadas, sustitución de bujes y calibración Torx controlada en bisagras.',
+          win: 'Display Liquid Retina XDR original preservado con colores calibrados y ahorro superior a $14,500 MXN.',
+          reviewQuote: 'En otro taller querían tirar mi pantalla mini-LED original a la basura. Aquí ajustaron bisagra y señal con precisión de relojería.'
+        },
 
-        // ── UPGRADES & IMAC LENTA (6) ──
+        // ── UPGRADES & IMAC LENTA (7) ──
         {
           category: 'upgrades', tagText: 'Upgrades SSD & iMac', ods: 'ODS #MW-5288',
           title: 'iMac 27" 5K tardaba 10 minutos en arrancar: multiplicada 10x con SSD NVMe y Sonoma',
@@ -1065,10 +1101,20 @@
           tech: 'Instalación de SSD dedicado, ampliación RAM, limpieza interna profunda y actualización limpia a macOS vigente con respaldo íntegro.',
           win: 'Bancos, Chrome y Office recientes funcionando al instante conservando pantalla 5K y teclado Apple.',
           reviewQuote: 'No quería perder mi pantalla grande ni archivos contables; quedó rapidísima y actualizada.'
+        },
+        {
+          category: 'upgrades', tagText: 'Upgrades SSD & iMac', ods: 'ODS #MW-6709',
+          title: 'iMac 27" 5K de edición congelada en Final Cut: disco NVMe 2 TB, limpieza y macOS Sequoia estable',
+          client: 'Cliente: Productora Ícaro (Narvarte Poniente, CDMX)',
+          problem: 'Tardaba más de 8 minutos en abrir líneas de tiempo 4K y los ventiladores rugían por pasta reseca y disco Fusion Drive degradado.',
+          tech: 'Servicio completo para <a href="/reparacion-imac-cdmx" class="cr-inline-link">reparar iMac lenta en CDMX</a>: reemplazo a SSD NVMe 2 TB, mantenimiento de disipador con pasta térmica de plata, actualización macOS y sellado de fábrica.',
+          win: 'Arranque en 13 segundos, renderizado 9 veces más fluido y actualización económica conservando su monitor Retina 5K.',
+          reviewQuote: 'Quedó más rápida que cuando salió de caja. El sellado quedó invisible y nuestros proyectos 4K corren sin trabas.'
         }
       ];
 
-      // Generador pseudo-aleatorio determinístico (Mulberry32) para permutar historias e imágenes cada día de la semana
+      var CAT_ORDER = ['liquidos', 'logica', 'pantalla', 'upgrades'];
+
       function mulberry32(seed) {
         var a = seed >>> 0;
         return function() {
@@ -1091,25 +1137,61 @@
         return arr;
       }
 
-      function assignFreshImages(casesList, rng) {
-        var pools = {};
-        Object.keys(IMAGE_POOLS).forEach(function(k) {
-          pools[k] = shuffleWithRng(IMAGE_POOLS[k], rng);
+      function getAbsoluteDayIndex(dayOffset) {
+        var now = new Date();
+        var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dayOffset || 0));
+        var utcTarget = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate());
+        var utcAnchor = Date.UTC(2026, 10, 1); // Ancla fija: 1 de noviembre de 2026
+        var diff = Math.floor((utcTarget - utcAnchor) / 86400000);
+        return diff >= 0 ? diff : ((diff % 28) + 28) % 28;
+      }
+
+      function getCasesByCategory() {
+        var byCat = { liquidos: [], logica: [], pantalla: [], upgrades: [] };
+        MASTER_CASES.forEach(function(item) {
+          if (byCat[item.category]) byCat[item.category].push(item);
         });
-        var cursors = { liquidos: 0, logica: 0, pantalla: 0, upgrades: 0 };
+        return byCat;
+      }
+
+      function assignImagesForDay(casesList, recentImgSet, rng) {
+        var usedToday = {};
+        var poolCache = {};
+        CAT_ORDER.forEach(function(cat) {
+          var avail = IMAGE_POOLS[cat].filter(function(img) {
+            return !recentImgSet[img.src];
+          });
+          poolCache[cat] = shuffleWithRng(avail, rng);
+        });
 
         return casesList.map(function(c) {
           var copy = Object.assign({}, c);
-          if (c.fixedImage) {
+          if (c.fixedImage && !usedToday[c.fixedImage.src]) {
+            usedToday[c.fixedImage.src] = true;
             copy.image = c.fixedImage.src;
             copy.mediaBadge = c.fixedImage.badge;
             copy.alt = c.fixedImage.alt;
             return copy;
           }
-          var pool = pools[c.category] || pools.logica;
-          var idx = cursors[c.category] % pool.length;
-          cursors[c.category]++;
-          var picked = pool[idx];
+          var picked = null;
+          var catPool = poolCache[c.category] || [];
+          for (var i = 0; i < catPool.length; i++) {
+            if (!usedToday[catPool[i].src]) {
+              picked = catPool[i];
+              break;
+            }
+          }
+          if (!picked) {
+            var full = shuffleWithRng(IMAGE_POOLS[c.category] || [], rng);
+            for (var k = 0; k < full.length; k++) {
+              if (!usedToday[full[k].src]) {
+                picked = full[k];
+                break;
+              }
+            }
+            if (!picked) picked = full[0];
+          }
+          usedToday[picked.src] = true;
           copy.image = picked.src;
           copy.mediaBadge = picked.badge;
           copy.alt = picked.alt;
@@ -1117,46 +1199,99 @@
         });
       }
 
-      // Selecciona 9 historias (3x3 equilibrado) intercaladas aleatoriamente sin repetir categoría consecutiva ni foto
-      function buildInterleavedSelection(seedNum, filterCat) {
-        var rng = mulberry32(seedNum);
-        var byCat = { liquidos: [], logica: [], pantalla: [], upgrades: [] };
-        MASTER_CASES.forEach(function(item) {
-          if (byCat[item.category]) byCat[item.category].push(item);
+      function interleaveBuckets(buckets, rng) {
+        var rem = {
+          liquidos: buckets.liquidos.slice(),
+          logica: buckets.logica.slice(),
+          pantalla: buckets.pantalla.slice(),
+          upgrades: buckets.upgrades.slice()
+        };
+        var out = [];
+        var lastCat = null;
+        for (var step = 0; step < 9; step++) {
+          var candidates = CAT_ORDER.filter(function(c) {
+            return rem[c].length > 0 && c !== lastCat;
+          });
+          if (candidates.length === 0) {
+            candidates = CAT_ORDER.filter(function(c) { return rem[c].length > 0; });
+          }
+          var maxCount = 0;
+          candidates.forEach(function(c) {
+            if (rem[c].length > maxCount) maxCount = rem[c].length;
+          });
+          var topCats = shuffleWithRng(candidates.filter(function(c) {
+            return rem[c].length === maxCount;
+          }), rng);
+          var chosenCat = topCats[0];
+          out.push(rem[chosenCat].shift());
+          lastCat = chosenCat;
+        }
+        return out;
+      }
+
+      // Recurrencia determinística a 3 días: Hoy (d), Mañana (d+1) y Pasado (d+2) jamás repiten foto ni historia
+      function simulateDayPlan(dayIdx, prevDayObj, prev2DayObj, byCat, customRng, allowRandomFeat) {
+        var rng = customRng || mulberry32((0x9E3779B9 ^ Math.imul(dayIdx + 17, 2246822519)) >>> 0);
+        var recentStorySet = {};
+        var recentImgSet = {};
+        [prevDayObj, prev2DayObj].forEach(function(prev) {
+          if (!prev) return;
+          prev.forEach(function(item) {
+            recentStorySet[item.ods] = true;
+            recentImgSet[item.image] = true;
+          });
         });
+
+        var featCat = CAT_ORDER[dayIdx % CAT_ORDER.length];
+        if (allowRandomFeat) {
+          var threeEligible = CAT_ORDER.filter(function(cat) {
+            var freeStories = byCat[cat].filter(function(s) { return !recentStorySet[s.ods]; });
+            return freeStories.length >= 3;
+          });
+          if (threeEligible.length > 0) {
+            featCat = shuffleWithRng(threeEligible, rng)[0];
+          }
+        }
+
+        var buckets = { liquidos: [], logica: [], pantalla: [], upgrades: [] };
+        CAT_ORDER.forEach(function(cat) {
+          var quota = (cat === featCat) ? 3 : 2;
+          var avail = byCat[cat].filter(function(item) {
+            if (recentStorySet[item.ods]) return false;
+            if (item.fixedImage && recentImgSet[item.fixedImage.src]) return false;
+            return true;
+          });
+          var pickedStories = shuffleWithRng(avail, rng).slice(0, quota);
+          buckets[cat] = assignImagesForDay(pickedStories, recentImgSet, rng);
+        });
+
+        return interleaveBuckets(buckets, rng);
+      }
+
+      function buildDailyNonRepeatingSelection(dayOffset, mixNonce, filterCat) {
+        var byCat = getCasesByCategory();
+        var absDay = getAbsoluteDayIndex(dayOffset);
 
         if (filterCat && filterCat !== 'all' && byCat[filterCat]) {
-          var catCases = shuffleWithRng(byCat[filterCat], rng);
-          return assignFreshImages(catCases, rng);
+          var filterSeed = ((0x517CC1B7 ^ Math.imul(absDay + 1, 1597334677)) + Math.imul(mixNonce || 0, 2654435761)) >>> 0;
+          var fRng = mulberry32(filterSeed);
+          var catStories = shuffleWithRng(byCat[filterCat], fRng);
+          return assignImagesForDay(catStories, {}, fRng);
         }
 
-        // Barajar historias dentro de cada categoría con semilla diaria/aleatoria
-        Object.keys(byCat).forEach(function(cat) {
-          byCat[cat] = shuffleWithRng(byCat[cat], rng);
-        });
-
-        var catsOrder1 = shuffleWithRng(['liquidos', 'logica', 'pantalla', 'upgrades'], rng);
-        var catsOrder2 = shuffleWithRng(['liquidos', 'logica', 'pantalla', 'upgrades'], rng);
-        // Evitar que la última categoría de ronda 1 toque igual con primera de ronda 2
-        if (catsOrder1[3] === catsOrder2[0]) {
-          var tmp = catsOrder2[0];
-          catsOrder2[0] = catsOrder2[1];
-          catsOrder2[1] = tmp;
+        var prev2 = null;
+        var prev1 = null;
+        var current = null;
+        for (var s = 0; s <= absDay; s++) {
+          var isFinalDay = (s === absDay);
+          var customRng = (isFinalDay && mixNonce > 0)
+            ? mulberry32(((0xA5A5A5A5 ^ Math.imul(absDay + 1, 2246822519)) + Math.imul(mixNonce, 1597334677)) >>> 0)
+            : null;
+          current = simulateDayPlan(s, prev1, prev2, byCat, customRng, isFinalDay && mixNonce > 0);
+          prev2 = prev1;
+          prev1 = current;
         }
-        var extraCat = shuffleWithRng(['liquidos', 'logica', 'pantalla', 'upgrades'].filter(function(x) {
-          return x !== catsOrder2[3];
-        }), rng)[0];
-
-        var selected = [];
-        var taken = { liquidos: 0, logica: 0, pantalla: 0, upgrades: 0 };
-        var schedule = catsOrder1.concat(catsOrder2, [extraCat]);
-        schedule.forEach(function(cat) {
-          var idx = taken[cat] % byCat[cat].length;
-          taken[cat]++;
-          selected.push(byCat[cat][idx]);
-        });
-
-        return assignFreshImages(selected, rng);
+        return current || [];
       }
 
       function renderCardHtml(c, idx) {
@@ -1169,7 +1304,7 @@
             '<span class="cr-case-id">' + c.ods + '</span>' +
           '</div>' +
           '<div class="cr-card-media">' +
-            '<img src="' + c.image + '" alt="' + c.alt + '" loading="' + loadMode + '" decoding="' + decMode + '">' +
+            '<img src="' + c.image + '" alt="' + c.alt + '" loading="' + loadMode + '" decoding="' + decMode + '" width="980" height="547">' +
             '<span class="cr-media-badge">' + c.mediaBadge + '</span>' +
           '</div>' +
           '<h2 class="cr-card-title">' + c.title + '</h2>' +
@@ -1211,14 +1346,6 @@
         '</article>';
       }
 
-      function getDailyBaseSeed(dayOffset) {
-        var now = new Date();
-        var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dayOffset || 0));
-        var ymd = target.getFullYear() * 10000 + (target.getMonth() + 1) * 100 + target.getDate();
-        var wk = target.getDay() + 1;
-        return (ymd ^ Math.imul(wk, 2654435761)) >>> 0;
-      }
-
       var currentDayOffset = 0;
       var currentMixNonce = 0;
       var currentFilter = 'all';
@@ -1226,8 +1353,7 @@
       function renderGrid() {
         var grid = document.querySelector('.cr-cases-grid');
         if (!grid) return;
-        var seed = (getDailyBaseSeed(currentDayOffset) + Math.imul(currentMixNonce, 1597334677)) >>> 0;
-        var list = buildInterleavedSelection(seed, currentFilter);
+        var list = buildDailyNonRepeatingSelection(currentDayOffset, currentMixNonce, currentFilter);
         grid.innerHTML = list.map(renderCardHtml).join('');
       }
 

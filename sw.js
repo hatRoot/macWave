@@ -1,9 +1,9 @@
 // Service Worker for macWave Mexico - Performance & Caching
 // v1.4.0: no cachear HTML (evita footer/login viejos tras hotfix OPS)
-const CACHE_NAME = 'macwave-v1.9.7';
+const CACHE_NAME = 'macwave-v1.9.8';
 const urlsToCache = [
   '/style.css?v=27.9.2',
-  '/script.js?v=26.5.7',
+  '/script.js?v=26.5.8',
   '/images/favicon1.png',
   '/images/dispositivos.jpg',
   '/images/apple_cert_support_professional.png',
